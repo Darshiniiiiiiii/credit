@@ -1,0 +1,67 @@
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">🛡️ FraudGuard AI Dashboard</span>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">New Transaction Analysis</div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Merchant Name</label>
+              <input type="text" class="form-control" [(ngModel)]="transactionData.merchant" name="merchant" placeholder="e.g. Amazon, Apple Store">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Transaction Amount ($)</label>
+              <input type="number" class="form-control" [(ngModel)]="transactionData.amount" name="amount">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-control" [(ngModel)]="transactionData.cardNumber" name="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx">
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2">Run AI Detection</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="card shadow-sm border-0 mb-4" *ngIf="result">
+        <div class="card-header" [ngClass]="result.isFraud ? 'bg-danger text-white' : 'bg-success text-white'">
+          Analysis Result: {{ result.isFraud ? 'FRAUD DETECTED' : 'SECURE' }}
+        </div>
+        <div class="card-body text-center">
+          <h2 [class.text-danger]="result.isFraud">{{ result.isFraud ? '🚨 High Risk' : '✅ Verified' }}</h2>
+          <p class="lead" *ngIf="result.warningMessage">{{ result.warningMessage }}</p>
+          <div class="badge bg-secondary">Transaction ID: #{{result.id}}</div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">Recent Activity Log</div>
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="result">
+                <td>{{result.merchant}}</td>
+                <td>${{result.amount}}</td>
+                <td><span class="badge" [ngClass]="result.isFraud ? 'bg-danger' : 'bg-success'">Finished</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
